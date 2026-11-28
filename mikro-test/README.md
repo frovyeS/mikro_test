@@ -1,6 +1,7 @@
 # Mikro Test
 
-Browser tabanlı cihaz ve tarayıcı yetenekleri keşif MVP'si. React + Vite.
+Cihaz ve tarayıcı yeteneklerini keşfeden, gizlilik öncelikli tanılama uygulaması. React + Vite.
+Masaüstünde kenar çubuğu, mobilde alt sekme çubuğu ve alttan açılan test paneli kullanır. Tüm simgeler satır içi SVG'dir.
 
 ## Çalıştırma
 
@@ -10,23 +11,16 @@ npm run dev
 ```
 
 ## Dahil
-- Dashboard, cihaz özeti, status badge'leri ve yerel sonuç saklama
-- Ekran renk / gradient gözlem testi
-- Touch ve pointer alanı, keyboard event gözlemi
-- Mikrofon canlı RMS meter (ses kaydı yok; izin kullanıcı tarafından)
-- Kamera preview (kayıt yok; izin kullanıcı tarafından)
-- Kontrollü kısa speaker test tonu; kullanıcı stop kontrolü
-- Kısa vibration API testi (destek varsa)
-- Sensor events (API destekliyorsa)
-- Tarayıcı API capability listesi, online/offline
-- JSON rapor dışa aktarma, light/dark theme, responsive UI
+- Genel bakış: ilerleme halkası, cihaz özeti, sonuç sayıları, rapor indirme, sonuçları silme
+- 12 test: ekran (tam ekran dahil), dokunmatik (çoklu dokunma), klavye, fare, mikrofon, hoparlör, kamera, titreşim, sensörler (iOS izni dahil), tarayıcı, bağlantı, depolama
+- Tarayıcı yetenekleri: gruplanmış destek listesi
+- Açık / koyu / sistem teması, duyarlı arayüz, JSON rapor dışa aktarma
 
 ## Güvenlik ve sınırlamalar
 
-Kamera/mikrofon stream'leri test durdurulurken kapatılır. Donanımın kesin arıza teşhisi yapılmaz. İzin isteyen API'ler kullanıcı eylemiyle başlatılır. Sensör, vibration ve medya API'leri browser/device/secure context tarafından kısıtlanabilir. Test sonuçları gözlem temellidir. MVP'de PDF, gelişmiş otomatik test ve kapsamlı E2E/cihaz doğrulaması yoktur.
+Kamera ve mikrofon akışları test kapanırken durdurulur. Hiçbir veri sunucuya gönderilmez; sonuçlar yalnızca tarayıcıda saklanır. Donanımın kesin arıza teşhisi yapılmaz; sonuçlar gözlem temellidir. Sensör, titreşim ve medya API'leri tarayıcı, cihaz ve güvenli bağlam tarafından kısıtlanabilir.
 
-## GitHub Pages yayınlama
+## GitHub Pages
+`.github/workflows/deploy.yml` her `main` commit'inde derleyip `dist/` çıktısını yayınlar. GitHub'da **Settings → Pages → Source → GitHub Actions** seçili olmalıdır. `vite.config.mjs` içindeki `base: './'` yolları göreli tutar.
 
-Bu proje React + Vite kaynak projesidir. Depo ana dizininde bulunan `.github/workflows/deploy.yml` dosyası GitHub Actions ile `npm install` ve `npm run build` çalıştırır; ardından yalnızca `dist/` çıktısını GitHub Pages'e gönderir. `vite.config` içindeki `base: './'` ayarı, depo adı altındaki Pages adreslerinde dosya yollarını göreli tutar.
-
-GitHub'da **Settings → Pages → Source → GitHub Actions** seçin. Sonra varsayılan dalınıza (genellikle `main`) commit gönderin ve **Actions** sekmesindeki yayın işinin yeşil tikle tamamlanmasını bekleyin. Terminal kullanmanız gerekmez.
+Not: Kaynak proje depo ana dizinindedir (`src`, `index.html`, `package.json`). Bu klasördeki `vite.config.mjs`, kökteki kopyayla aynıdır.
